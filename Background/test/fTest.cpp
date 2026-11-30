@@ -151,6 +151,35 @@ void runFit(RooAbsPdf *pdf, RooDataSet *data, double *NLL, int *stat_t, int MaxT
 	*NLL = minnll;
 }
 
+// Guard against the F-test accepting a higher order whose new coefficient(s)
+// are themselves consistent with zero (e.g. p0 = -3.7e-6 +/- 1.02): the
+// likelihood-ratio F-test only compares -2*lnL between orders and never looks
+// at the fitted parameter values/errors, so it can judge an unconstrained
+// extra parameter "significant" via chi2 alone. Returns false if any
+// parameter introduced by pdf relative to prevPdf is not significant at the
+// nSigma level.
+bool newParamIsSignificant(RooAbsPdf *pdf, RooAbsPdf *prevPdf, RooDataSet *data, double nSigma=1.0){
+  if (!prevPdf) return true;
+  RooArgSet *paramsThis = pdf->getParameters(data);
+  RooArgSet *paramsPrev = prevPdf->getParameters(data);
+  bool allSignificant = true;
+  TIterator *it = paramsThis->createIterator();
+  RooRealVar *v;
+  while ((v = (RooRealVar*)it->Next())){
+    if (paramsPrev->find(v->GetName())) continue; // not a newly introduced parameter
+    double err = v->getError();
+    if (err<=0. || std::abs(v->getVal())/err < nSigma){
+      std::cout << "[INFO] New parameter " << v->GetName() << " = " << v->getVal()
+                 << " +/- " << err << " is not significant (< " << nSigma << " sigma) -- rejecting this order" << std::endl;
+      allSignificant = false;
+    }
+  }
+  delete it;
+  delete paramsThis;
+  delete paramsPrev;
+  return allSignificant;
+}
+
 // Needed to scale the sideband yield to the full range yield
 // It is a C++ implementation of Jon's code -> https://github.com/jonathon-langford/flashggFinalFit/blob/dev_lowmass/Background/tools/modelBuilder_v2.py#L266-L306 
 double computeSidebandScaledYield(RooAbsPdf *pdf, RooRealVar *mass, double sidebandYield){
@@ -1007,6 +1036,7 @@ int main(int argc, char* argv[]){
 						prob = getProbabilityFtest(chi2,order-prev_order,prev_pdf,bkgPdf,mass,data
 								,Form("%s/Ftest_from_%s%d_cat%d.pdf",outDir.c_str(),funcType->c_str(),order,(cat+catOffset)));
 						std::cout << "[INFO]  F-test Prob(chi2>chi2(data)) == " << prob << std::endl;
+						// if (!newParamIsSignificant(bkgPdf,prev_pdf,data,nSigma=3.0)) prob = 1.;
 					} else {
 						prob = 0;
 					}
