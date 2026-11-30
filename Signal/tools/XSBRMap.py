@@ -155,6 +155,9 @@ globalXSBRMap['STXS']['THW'] = {'mode':'tHW','factor':0.9894}
 
 # For tth_th_cp_Analysis: use 13.6 TeV cross sections and branching fraction
 #copied from https://gitlab.cern.ch/fmausolf/hgg_tth_th_cp_analysis/-/blob/master/modules/physicsHelper.py?ref_type=heads#L295
+#florian; https://github.com/FloMau/flashggFinalFit/blob/higgsdnafinalfit/Signal/tools/XSBRMap.py
+#rahul: https://github.com/rahulagrawal054/flashggFinalFit/blob/higgsdnafinalfit_Rahul/Signal/tools/XSBRMap.py
+
 globalXSBRMap['tth_th_cp_Analysis'] = od()
 globalXSBRMap['tth_th_cp_Analysis']['decay'] = {'mode':'hgg'}
 globalXSBRMap['tth_th_cp_Analysis']['GG2H'] = {'mode':'constant','factor':51.96}
@@ -166,7 +169,6 @@ globalXSBRMap['tth_th_cp_Analysis']['tHqLep'] = {'mode':'constant','factor': 0.0
 globalXSBRMap['tth_th_cp_Analysis']['tHqLepCPodd'] = {'mode':'constant','factor': 0.0832 * 0.3258*(0.09406 / 0.02127)}
 globalXSBRMap['tth_th_cp_Analysis']['tHqHad'] = {'mode':'constant','factor': 0.0832 * (1-0.3258)}
 globalXSBRMap['tth_th_cp_Analysis']['tHqHadCPodd'] = {'mode':'constant','factor': 0.0832 * (1-0.3258)*(0.1902 / 0.04285)}
-globalXSBRMap['tth_th_cp_Analysis']['tHW'] = {'mode':'constant','factor':0.0172}
 globalXSBRMap['tth_th_cp_Analysis']['BBH'] = {'mode':'constant','factor':0.5213}
 globalXSBRMap['tth_th_cp_Analysis']['ggh_incl'] = {'mode':'constant','factor':51.96}
 globalXSBRMap['tth_th_cp_Analysis']['vbf_incl'] = {'mode':'constant','factor':4.067}
@@ -180,3 +182,17 @@ globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Ktt0'] = {'mode':'constant','facto
 globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor':0.3151}
 globalXSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor':0.6456}
 globalXSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor':0.3151}
+
+tHW_sm_xs = 0.0172
+
+def tHW_ratio(kt, ktt):
+    # Relative to SM (kt=1, ktt=0) using the tHW polynomial from reweighting.
+    return 2.62 * (kt**2) + 1.91 * (ktt**2) - 3.51 * kt + 1.89
+
+def tHW_xs(kt, ktt):
+    return tHW_sm_xs * tHW_ratio(kt, ktt)
+
+globalXSBRMap['tth_th_cp_Analysis']['tHW'] = {'mode':'constant','factor':tHW_sm_xs}
+globalXSBRMap['tth_th_cp_Analysis']['tHWCPodd'] = {'mode':'constant','factor':tHW_xs(0.0, 1.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHWKtm1Ktt0'] = {'mode':'constant','factor':tHW_xs(-1.0, 0.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHWKt0Ktt0'] = {'mode':'constant','factor':tHW_xs(0.0, 0.0)}
