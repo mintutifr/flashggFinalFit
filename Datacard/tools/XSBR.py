@@ -171,6 +171,19 @@ XSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor':0.3
 XSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor':0.6456}
 XSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor':0.3151}
 
+tHW_sm_xs = 0.0172
+
+def tHW_ratio(kt, ktt):
+    # Relative to SM (kt=1, ktt=0) using the tHW polynomial from reweighting.
+    return 2.62 * (kt**2) + 1.91 * (ktt**2) - 3.51 * kt + 1.89
+
+def tHW_xs(kt, ktt):
+    return tHW_sm_xs * tHW_ratio(kt, ktt)
+
+XSBRMap['tth_th_cp_Analysis']['tHWCPodd'] = {'mode':'constant','factor':tHW_xs(0.0, 1.0)}
+XSBRMap['tth_th_cp_Analysis']['tHWKtm1Ktt0'] = {'mode':'constant','factor':tHW_xs(-1.0, 0.0)}
+XSBRMap['tth_th_cp_Analysis']['tHWKt0Ktt0'] = {'mode':'constant','factor':tHW_xs(0.0, 0.0)}
+
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 # Functions for loading XS*BR below
 # Importing modules from combine
