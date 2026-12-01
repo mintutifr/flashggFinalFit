@@ -106,10 +106,17 @@ step_build_datacard() {
     popd > /dev/null
 }
 
-STEP_DESC[move]="Move - ./Datacard/run_move_file_to_eos.sh (share the datacard + workspaces on eos)"
+STEP_DESC[move]="Move datacard + workspaces: - ./Datacard/run_move_file_to_eos.sh (share the datacard + workspaces on eos)"
 step_move() {
     pushd "${SCRIPT_DIR}/Datacard" > /dev/null
     ./run_move_file_to_eos.sh
+    popd > /dev/null
+}
+
+STEP_DESC[move_mu_tth_scan]="Move fcp scan - ./Combine/move_scan1d_fcp.sh (share the fcp for mu_ttH=1,fcp=0,kappa_V=1)"
+step_move_mu_tth_scan() {
+    pushd "${SCRIPT_DIR}/Combine" > /dev/null
+    ./run_move_fcp_scan_to_eos.sh
     popd > /dev/null
 }
 
@@ -120,7 +127,7 @@ step_plot_shape() {
     popd > /dev/null
 }
 
-STEP_DESC[combine]="Combine - /run_combine.sh (build the combine workspace and run the fit)"
+STEP_DESC[combine]="Combine for fcp scan at mu_ttH=1,fcp=0,kappa_V=1: - /run_combine.sh (build the combine workspace and run the fit)"
 step_combine() {
     pushd "${SCRIPT_DIR}/Combine" > /dev/null
     ./run_combine.sh
@@ -140,12 +147,13 @@ STEP_ORDER=(
     background
     create_yields
     yields_table
-    event_counts
-    event_counts_table
     build_datacard
     move
     plot_shape
     combine
+    move_mu_tth_scan
+    event_counts
+    event_counts_table
 )
 
 # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
