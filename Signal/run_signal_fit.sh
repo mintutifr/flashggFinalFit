@@ -75,16 +75,25 @@ done
 
 
 # Plotting the packaged signal model for each year,category and process by process
+# These plots are alreay there in Signal/outdir_tth_th_cp_Analysis/signalFit/Plots/
+# procs=("TTH" "tHqHad" "tHqLep" "tHW" "GG2H")
+
+# MAXJOBS=${#cats[@]} 
+# mkdir -p logs
 # for year in ${years[@]}; do 
 #     for proc in ${procs[@]}; do
-#         echo ${proc}
 #         for cat in "${cats[@]}"; do 
-#             echo ${cat}
+#             echo "Createting plot for process :" ${proc} "and catetegoty: " ${cat} "and year: " ${year}
 #             python3 RunPlotter.py \
 #             --procs ${proc} \
 #             --years ${year} \
 #             --cats $cat \
-#             --ext packaged  
+#             --ext packaged  \
+#             > "logs/${year}_${proc}_${cat// /_}.log" 2>&1 &
+#             # wait while MAXJOBS are already running
+#             while (( $(jobs -rp | wc -l) >= MAXJOBS )); do
+#                 wait -n
+#             done
 #         done
 #     done
 # done
