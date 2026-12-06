@@ -206,7 +206,7 @@ tHq_ratio_coeffs = (
     1.0016931531267788,
 )
 
-tHq_sm_xs = 0.08354
+tHq_sm_xs = 0.0832
 tHq_lep_frac = 0.3258
 def tHq_ratio(kt, ktt):
     c0, c1, c2, c3, c4, c5 = tHq_ratio_coeffs
