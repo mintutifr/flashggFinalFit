@@ -178,10 +178,10 @@ globalXSBRMap['tth_th_cp_Analysis']['tHqLep_incl'] = {'mode':'constant','factor'
 globalXSBRMap['tth_th_cp_Analysis']['tHqHad_incl'] = {'mode':'constant','factor': 0.0832 * (1-0.3258)}
 globalXSBRMap['tth_th_cp_Analysis']['tHW_incl'] = {'mode':'constant','factor':0.0172}
 globalXSBRMap['tth_th_cp_Analysis']['bbh_incl'] = {'mode':'constant','factor':0.5213}
-globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Ktt0'] = {'mode':'constant','factor':0.6456}
-globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor':0.3151}
-globalXSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor':0.6456}
-globalXSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor':0.3151}
+# globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Ktt0'] = {'mode':'constant','factor':0.6456}
+# globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor':0.3151}
+# globalXSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor':0.6456}
+# globalXSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor':0.3151}
 
 tHW_sm_xs = 0.0172
 
@@ -196,3 +196,33 @@ globalXSBRMap['tth_th_cp_Analysis']['tHW'] = {'mode':'constant','factor':tHW_sm_
 globalXSBRMap['tth_th_cp_Analysis']['tHWCPodd'] = {'mode':'constant','factor':tHW_xs(0.0, 1.0)}
 globalXSBRMap['tth_th_cp_Analysis']['tHWKtm1Ktt0'] = {'mode':'constant','factor':tHW_xs(-1.0, 0.0)}
 globalXSBRMap['tth_th_cp_Analysis']['tHWKt0Ktt0'] = {'mode':'constant','factor':tHW_xs(0.0, 0.0)}
+
+tHq_ratio_coeffs = (
+    3.4499294781382264,
+    -5.280065742366744,
+    -0.02750352609308848,
+    2.8347914135875216,
+    0.06052256389225552,
+    1.0016931531267788,
+)
+
+tHq_sm_xs = 0.08354
+tHq_lep_frac = 0.3258
+def tHq_ratio(kt, ktt):
+    c0, c1, c2, c3, c4, c5 = tHq_ratio_coeffs
+    return c0 + c1 * kt + c2 * ktt + c3 * (kt**2) + c4 * kt * ktt + c5 * (ktt**2)
+
+def tHq_xs(kt, ktt):
+    return tHq_sm_xs * tHq_ratio(kt, ktt)
+
+def tHq_lep_xs(kt, ktt):
+    return tHq_xs(kt, ktt) * tHq_lep_frac
+
+def tHq_had_xs(kt, ktt):
+    return tHq_xs(kt, ktt) * (1.0 - tHq_lep_frac)
+
+globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Ktt0'] = {'mode':'constant','factor': tHq_had_xs(0.0, 0.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor': tHq_lep_xs(0.0, 0.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor': tHq_had_xs(-1.0, 0.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor': tHq_lep_xs(-1.0, 0.0)}
+
