@@ -59,6 +59,7 @@ def get_options():
   parser.add_option("--bkgMass", dest="bkgMass", default=125.09, type="float", help="Mass point [GeV] the Expected Bkg column is evaluated at when --expected_bkg is set (default: 125.09)")
   parser.add_option("--cp", dest="cp", default='', help="conside even/odd as Taget_mode")
   parser.add_option("--absYield", dest="absYield", default=False, action="store_true", help="Show each production mode's absolute yield number instead of its percentage contribution to the category total")
+  parser.add_option("--BSM", dest="BSM", default=False, action="store_true", help="Also add columns for the tHq/tHW anomalous-coupling (Kt0Ktt0/Ktm1Ktt0) benchmark samples (Signal/run_signal_fit.sh procs), alongside whatever --cp selects")
   return parser.parse_args()
 (opt,args) = get_options()
 
@@ -132,6 +133,15 @@ PRODUCTION_MODE_PROCS["bbH"]  = ["BBH"]
 PRODUCTION_MODE_PROCS["VBFH"] = ["VBF"]
 PRODUCTION_MODE_PROCS["VH"]   = ["vh"]
 # PRODUCTION_MODE_PROCS["tHq_lep"] = ["tHqLep", "tHqLepCPodd"]#, "tHqLepKt0Ktt0", "tHqLepKtm1Ktt0"]
+
+# --BSM: additional columns for the tHq/tHW anomalous-coupling (kt/ktt) benchmark
+# samples, alongside whatever --cp already selected above (these are otherwise
+# left out of Total entirely - see the "unclassified signal processes" warning).
+if opt.BSM:
+  PRODUCTION_MODE_PROCS["tHq_Kt0Ktt0"]  = ["tHqHadKt0Ktt0", "tHqLepKt0Ktt0"]
+  PRODUCTION_MODE_PROCS["tHq_Ktm1Ktt0"] = ["tHqHadKtm1Ktt0", "tHqLepKtm1Ktt0"]
+  PRODUCTION_MODE_PROCS["tHW_Kt0Ktt0"]  = ["tHWKt0Ktt0"]
+  PRODUCTION_MODE_PROCS["tHW_Ktm1Ktt0"] = ["tHWKtm1Ktt0"]
 
 # CP-even/CP-odd benchmark pair for each mode that has one (mode -> (even proc, odd proc))
 # CP_BENCHMARK_PROCS = od()
@@ -300,6 +310,7 @@ if not opt.skipBkgCol: nColumns += 1
 if opt.catInfoPkl != '': nColumns += 2
 outSuffix = "_trueYield" if opt.trueYield else ""
 outSuffix += "_%s"%opt.cp  # keep --cp even/odd runs in separate files instead of overwriting each other
+if opt.BSM: outSuffix += "_BSM"
 if opt.absYield: outSuffix += "_absYield"
 fout = open("Tables/yields_table_lite_tthth%s%s.txt"%(opt.ext,outSuffix),"w")
 fout.write("\\begin{tabular}{%s}\n"%("l|"+("c"*(nColumns-1))))
