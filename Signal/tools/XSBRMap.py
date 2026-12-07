@@ -225,4 +225,8 @@ globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Ktt0'] = {'mode':'constant','facto
 globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Ktt0'] = {'mode':'constant','factor': tHq_lep_xs(0.0, 0.0)}
 globalXSBRMap['tth_th_cp_Analysis']['tHqHadKtm1Ktt0'] = {'mode':'constant','factor': tHq_had_xs(-1.0, 0.0)}
 globalXSBRMap['tth_th_cp_Analysis']['tHqLepKtm1Ktt0'] = {'mode':'constant','factor': tHq_lep_xs(-1.0, 0.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0Kttm1'] = {'mode':'constant','factor': tHq_lep_xs(0.0, -1.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0Kttm1'] = {'mode':'constant','factor': tHq_had_xs(0.0, -1.0)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqLepKt0p7Kttm0p7'] = {'mode':'constant','factor': tHq_lep_xs(0.7, -0.7)}
+globalXSBRMap['tth_th_cp_Analysis']['tHqHadKt0p7Kttm0p7'] = {'mode':'constant','factor': tHq_had_xs(0.7, -0.7)}
 
