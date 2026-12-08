@@ -140,6 +140,8 @@ PRODUCTION_MODE_PROCS["VH"]   = ["vh"]
 if opt.BSM:
   PRODUCTION_MODE_PROCS["tHq_Kt0Ktt0"]  = ["tHqHadKt0Ktt0", "tHqLepKt0Ktt0"]
   PRODUCTION_MODE_PROCS["tHq_Ktm1Ktt0"] = ["tHqHadKtm1Ktt0", "tHqLepKtm1Ktt0"]
+  PRODUCTION_MODE_PROCS["tHq_Kt0Kttm1"] = ["tHqHadKt0Kttm1", "tHqLepKt0Kttm1"]
+  PRODUCTION_MODE_PROCS["tHq_Kt0p7Kttm0p7"] = ["tHqHadKt0p7Kttm0p7", "tHqLepKt0p7Kttm0p7"]
   PRODUCTION_MODE_PROCS["tHW_Kt0Ktt0"]  = ["tHWKt0Ktt0"]
   PRODUCTION_MODE_PROCS["tHW_Ktm1Ktt0"] = ["tHWKtm1Ktt0"]
 
