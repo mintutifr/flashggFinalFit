@@ -20,5 +20,6 @@ python3 makeYieldsTables_tthth.py --ext _tth_th_cp_Analysis --expected_bkg --cp 
 python3 makeYieldsTables_tthth.py --ext _tth_th_cp_Analysis --expected_bkg --cp odd "$@"
 
 python3 makeYieldsTables_tthth.py --ext _tth_th_cp_Analysis --expected_bkg --cp even --absYield "$@"
+python3 makeYieldsTables_tthth.py --ext _tth_th_cp_Analysis --expected_bkg --cp even --absYield --BSM "$@"
 python3 makeYieldsTables_tthth.py --ext _tth_th_cp_Analysis --expected_bkg --cp odd --absYield "$@"
 popd > /dev/null

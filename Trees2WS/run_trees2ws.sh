@@ -30,8 +30,8 @@ else
     fi
 
     years=("2022preEE" "2022postEE" "2023preBPix" "2023postBPix" "2024")
-    samples=("ttH" "ttH_CPodd" "tHqHad" "tHqHad_CPodd" "tHqLep" "tHqLep_CPodd" "GluGluH" "tHqHad_Kt0Ktt0" "tHqHad_Ktm1Ktt0" "tHqLep_Kt0Ktt0" "tHqLep_Ktm1Ktt0" "bbH" "VBFH" "VH" "tHW" "tHW_CPodd" "tHW_Kt0Ktt0" "tHW_Ktm1Ktt0")
-    production_mode=("tth" "tthCPodd" "tHqHad" "tHqHadCPodd" "tHqLep" "tHqLepCPodd" "ggh" "tHqHadKt0Ktt0" "tHqHadKtm1Ktt0" "tHqLepKt0Ktt0" "tHqLepKtm1Ktt0" "bbh" "vbf" "vh" "tHW" "tHWCPodd" "tHWKt0Ktt0" "tHWKtm1Ktt0")
+    samples=("ttH" "ttH_CPodd" "tHqHad" "tHqHad_CPodd" "tHqLep" "tHqLep_CPodd" "GluGluH" "tHqHad_Kt0Ktt0" "tHqHad_Ktm1Ktt0" "tHqLep_Kt0Ktt0" "tHqLep_Ktm1Ktt0" "tHqHad_Kt0Kttm1" "tHqLep_Kt0Kttm1" "tHqHad_Kt0p7Kttm0p7" "tHqLep_Kt0p7Kttm0p7" "bbH" "VBFH" "VH" "tHW" "tHW_CPodd" "tHW_Kt0Ktt0" "tHW_Ktm1Ktt0")
+    production_mode=("tth" "tthCPodd" "tHqHad" "tHqHadCPodd" "tHqLep" "tHqLepCPodd" "ggh" "tHqHadKt0Ktt0" "tHqHadKtm1Ktt0" "tHqLepKt0Ktt0" "tHqLepKtm1Ktt0" "tHqHadKt0Kttm1" "tHqLepKt0Kttm1" "tHqHadKt0p7Kttm0p7" "tHqLepKt0p7Kttm0p7" "bbh" "vbf" "vh" "tHW" "tHWCPodd" "tHWKt0Ktt0" "tHWKtm1Ktt0")
     yaml_file="outputfiles.yaml"
 
     # Build the list of trees2ws.py calls first (the skip-check and YAML
