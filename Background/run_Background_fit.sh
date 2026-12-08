@@ -11,8 +11,8 @@ cats=("ttH_had0_CP_even" "ttH_had0_CP_odd" "ttH_had0_CP_mix" \
       "ttH_lep1_CP_even" "ttH_lep1_CP_odd" "ttH_lep1_CP_mix" \
       "tHq_had0_CP_even" "tHq_had0_CP_odd" "tHq_had0_CP_mix" \
       "tHq_had1_CP_even" "tHq_had1_CP_odd" "tHq_had1_CP_mix" \
-      "tHq_lep0_CP_even" "tHq_lep0_CP_odd" "tHq_lep0_CP_mix" \
-      "tHq_lep1_CP_even" "tHq_lep1_CP_odd" "tHq_lep1_CP_mix")
+      "tHq_lep0_CP_even" "tHq_lep0_CP_odd" "tHq_lep0_CP_mix")
+    #   "tHq_lep1_CP_even" "tHq_lep1_CP_odd" "tHq_lep1_CP_mix")
 
 # F-test
 # output stored in `outdir_tth_th_cp_Analysis/`

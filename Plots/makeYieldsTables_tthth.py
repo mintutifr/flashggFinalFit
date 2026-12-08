@@ -87,9 +87,10 @@ CP_CATEGORIES["tHq_had1_CP_mix"]  = "tHq_had1"
 CP_CATEGORIES["tHq_lep0_CP_even"] = "tHq_lep0"
 CP_CATEGORIES["tHq_lep0_CP_odd"]  = "tHq_lep0"
 CP_CATEGORIES["tHq_lep0_CP_mix"]  = "tHq_lep0"
-CP_CATEGORIES["tHq_lep1_CP_even"] = "tHq_lep1"
-CP_CATEGORIES["tHq_lep1_CP_odd"]  = "tHq_lep1"
-CP_CATEGORIES["tHq_lep1_CP_mix"]  = "tHq_lep1"
+# tHq_lep1_CP_* dropped - no longer produced in the ntuples (outputForFinalFits_8Dec2026)
+# CP_CATEGORIES["tHq_lep1_CP_even"] = "tHq_lep1"
+# CP_CATEGORIES["tHq_lep1_CP_odd"]  = "tHq_lep1"
+# CP_CATEGORIES["tHq_lep1_CP_mix"]  = "tHq_lep1"
 
 # Signal processes produced by the pipeline (Datacard/RunYields.py --procs auto),
 # grouped by production mode. A mode with a CP-odd benchmark sample also has a

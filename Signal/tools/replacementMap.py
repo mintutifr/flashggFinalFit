@@ -278,9 +278,10 @@ globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_had1_CP_mix"] = "tH
 globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep0_CP_even"] = "tHqLep"
 globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep0_CP_odd"] = "tHqLepCPodd"
 globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep0_CP_mix"] = "tHqLep"
-globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_even"] = "tHqLep"
-globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_odd"] = "tHqLepCPodd"
-globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_mix"] = "tHqLep"
+# tHq_lep1_CP_* dropped - no longer produced in the ntuples (outputForFinalFits_8Dec2026)
+# globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_even"] = "tHqLep"
+# globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_odd"] = "tHqLepCPodd"
+# globalReplacementMap["tth_th_cp_Analysis"]["procRVMap"]["tHq_lep1_CP_mix"] = "tHqLep"
 
 
 # Replacement categories for RV
@@ -308,6 +309,7 @@ globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_had1_CP_mix"] = "tHq
 globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep0_CP_even"] = "tHq_lep0_CP_even"
 globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep0_CP_odd"] = "tHq_lep0_CP_odd"
 globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep0_CP_mix"] = "tHq_lep0_CP_mix"
-globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_even"] = "tHq_lep1_CP_even"
-globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_odd"] = "tHq_lep1_CP_odd"
-globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_mix"] = "tHq_lep1_CP_mix"
+# tHq_lep1_CP_* dropped - no longer produced in the ntuples (outputForFinalFits_8Dec2026)
+# globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_even"] = "tHq_lep1_CP_even"
+# globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_odd"] = "tHq_lep1_CP_odd"
+# globalReplacementMap["tth_th_cp_Analysis"]["catRVMap"]["tHq_lep1_CP_mix"] = "tHq_lep1_CP_mix"
