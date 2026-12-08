@@ -15,7 +15,7 @@ source ../setup.sh
 echo
 echo "  Creating workspace from datacard txt files..."
 python3 RunText2Workspace.py --mode cpTopHiggs  --POI doFCPOI --batch local --ext _tth_th_cp_Analysis \
-        --indir /eos/home-m/mikumar/php-plots/tth_analysis/Final_fits/29_oct_2026/WS_and_Datacards/
+        --indir /eos/home-m/mikumar/php-plots/tth_analysis/Final_fits/30_nov_2026/WS_and_Datacards/
 
 echo
 echo "  Checking the fit parameters..."
