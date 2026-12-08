@@ -68,7 +68,7 @@ else
             # (TBufferFile::WriteByteCount). Thin it down; weight is rescaled so the
             # total weighted yield is preserved.
             if [[ "${sample}" == "tHW" || "${sample}" == "tHW_CPodd" || "${sample}" == "tHW_Kt0Ktt0" || "${sample}" == "tHW_Ktm1Ktt0" ]] && [[ "${year}" == "2022postEE" ]]; then
-                extra_args="--maxEntriesPerCat 70000"
+                extra_args="--maxEntriesPerCat 100000"
             fi
             echo "python3 trees2ws.py --inputConfig config_tutorial.py --inputTreeFile '${inputTreeFile}' --inputMass 125 --productionMode ${prod_mode} --year ${year} ${extra_args}" >> "${CMDS_FILE}"
         done
