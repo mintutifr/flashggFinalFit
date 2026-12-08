@@ -47,7 +47,7 @@ def writeProcesses(f,d,options):
       lbin_procXcat += "%-55s "%cat
       lproc += "%-55s "%r['proc']
       if r['proc'] == "bkg_mass": lprocid += "%-55s "%"1"
-      elif "ggH" in r['proc']:
+      elif ("ggH" in r['proc']) or ("qqH" in r['proc']) or ("vh" in r['proc']):
         lprocid += "%-55s "%bkgID
         bkgID+=1
       else:
